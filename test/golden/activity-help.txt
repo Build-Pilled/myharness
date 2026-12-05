@@ -1,0 +1,17 @@
+usage: myharness activity [--since 24h] [--bot <id>] [--grep <text>] [--limit 50] [--full]
+
+Every message between bots as one timeline, oldest first, in local time. Reads the bridge logs
+from disk; the daemon need not run; nothing is written.
+
+  --since <30m|2h|1d|ISO date>   window start (default 24h)
+  --bot <id>                     only messages to or from this bot
+  --grep <text>                  case-insensitive match on message text, session titles and session ids
+  --limit <n>                    show the most recent n matches (default 50); the footer still counts all
+  --full                         whole messages instead of a one-line preview
+
+Rows show session ids; the footer gives each session's title once, with message counts per bot.
+
+examples:
+  myharness activity --grep T12                 everything about task T12, and which sessions took part
+  myharness activity --bot reviewer --since 2h
+  myharness activity --grep 6d5b6656 --full     one session's exchanges in full

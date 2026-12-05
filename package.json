@@ -1,0 +1,40 @@
+{
+  "name": "myharness-bot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A minimal harness for persistent, configurable bots on the Pi coding agent.",
+  "license": "MIT-0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "bin": {
+    "myharness": "packages/cli/bin/myharness.ts"
+  },
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "test": "node test/support/check-docs.ts && node test/support/run-tests.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:app": "node packages/app/build.ts --prod",
+    "app": "node packages/app/build.ts --prod && electron packages/app",
+    "app:host": "node packages/app/build.ts --prod && electron packages/app/dist-electron/host-main.cjs",
+    "icon": "node packages/app/icon/build.ts",
+    "myharness": "node packages/cli/bin/myharness.ts",
+    "build": "npm run build:app",
+    "build:mac-app": "node packages/app/build-mac.ts"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "0.99.1",
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true,
+    "protobufjs": false,
+    "@google/genai": false
+  }
+}
