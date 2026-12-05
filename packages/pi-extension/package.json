@@ -1,0 +1,14 @@
+{
+  "name": "@myharness/pi-extension",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The one Pi extension every Myharness bot process loads.",
+  "pi": {
+    "extensions": ["./src/myharness.ts"]
+  },
+  "dependencies": {
+    "@myharness/shared": "0.1.0",
+    "typebox": "1.3.27"
+  }
+}
