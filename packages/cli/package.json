@@ -1,0 +1,12 @@
+{
+  "name": "@myharness/cli",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "myharness": "bin/myharness.ts"
+  },
+  "dependencies": {
+    "@myharness/shared": "0.1.0"
+  }
+}
