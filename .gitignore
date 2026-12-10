@@ -1,0 +1,6 @@
+node_modules/
+packages/app/dist/
+packages/app/dist-electron/
+*.log
+out/
+.build-cache/
